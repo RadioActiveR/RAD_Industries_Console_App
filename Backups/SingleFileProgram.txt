@@ -1,0 +1,471 @@
+#include <iostream>
+#include <string>
+//#include <cstdlib>
+#include <conio.h>
+#include <thread>
+#include <chrono>
+using namespace std;
+
+#define WHITE   "\033[0m"
+#define GREEN   "\033[32m"
+#define YELLOW  "\033[33m"
+#define RED     "\033[31m"
+#define PINK    "\033[95m"
+
+/* void clearScreen() {
+    cout << "\033[2J\033[1;1H";
+} */
+
+void typeLine(const string &text, int delayMs = 30) {
+    for (char c : text) {
+        cout << c << flush; // print character immediately
+        this_thread::sleep_for(chrono::milliseconds(delayMs));
+    }
+}
+
+class User {
+
+    private:
+
+        int uID;
+        string uName;
+        string uPass;
+
+    public:
+
+        User (int id = 0) {
+            uID = id;
+        };
+
+        void inputData() {
+
+            cout << "Enter Name: ";
+            cout << WHITE;
+            getline(cin, uName);
+            cout << GREEN;
+            cout << "Enter Password: ";
+            cout << WHITE;
+            getline(cin, uPass);
+            cout << GREEN;
+            cout << endl;
+
+        };
+
+        void displayData() {
+
+            cout << "====================Data====================" << endl;
+            cout << "Name: " << uName << endl;
+            cout << "Password: " << uPass << endl;
+            cout << "UID: " << uID << endl;
+            cout << "============================================" << endl;
+            cout << endl;
+
+        };
+};
+
+void userInit() {
+
+    User u1(1), u2(2), u3(3);
+
+    u1.inputData();
+    u1.displayData();
+
+    u2.inputData();
+    u2.displayData();
+
+    u3.inputData();
+    u3.displayData();
+
+};
+
+class Rifle {
+
+    private:
+
+        string fType;
+
+    public:
+
+        Rifle(string firearmType = "Rifle") {
+
+            fType = firearmType;
+
+        };
+
+        void ftInf() {
+
+            cout << "Firearm Type: " << fType << endl;
+
+        };
+
+};
+
+class M16 : public Rifle {
+    
+    private:
+
+        string fName;
+
+    public:
+
+        M16(string firearmName = "M16") {
+
+            fName = firearmName;
+
+        };
+
+        void m16Inf() {
+
+            cout << "This is an " << fName << " rifle." << endl;
+            cout << "It is a specific model of rifle used by the military." << endl;
+            cout << endl;
+
+        };
+
+};
+
+void gunInit() {
+
+    Rifle type;
+    M16 gun;
+
+    //type.ftInf();
+
+    gun.ftInf();
+    gun.m16Inf();
+
+};
+
+/* void pageTitle() {
+
+    cout << WHITE << "       ====================================================================================================================" << GREEN << endl;
+    cout << "                _____               _____      _____ _   _ _____  _    _  _____ _______ _____  _____ ______  _____         " << endl;
+    cout << "               |  __ \\      /\\     |  __ \\    |_   _| \\ | |  __ \\| |  | |/ ____|__   __|  __ \\|_   _|  ____|/ ____|        " << endl;
+    cout << "               | |__) |    /  \\    | |  | |     | | |  \\| | |  | | |  | | (___    | |  | |__) | | | | |__  | (___          " << endl;
+    cout << "               |  _  /    / /\\ \\   | |  | |     | | | . ` | |  | | |  | |\\___ \\   | |  |  _  /  | | |  __|  \\___ \\         " << endl;
+    cout << "               | | \\ \\ _ / ____ \\ _| |__| |    _| |_| |\\  | |__| | |__| |____) |  | |  | | \\ \\ _| |_| |____ ____) |        " << endl;
+    cout << "               |_|  \\_(_)_/    \\_(_)_____/    |_____|_| \\_|_____/ \\____/|_____/   |_|  |_|  \\_\\_____|______|_____/         " << endl;
+    cout << YELLOW << "                                                           Version 1.0                                                           " << endl;
+    cout << WHITE << "       ====================================================================================================================" << GREEN << endl;
+    cout << endl;
+
+}; */
+
+void pageTitle() {
+
+    static bool firstTime = true;
+
+    string lines[] = {
+        WHITE "       ====================================================================================================================" GREEN,
+        "                _____               _____      _____ _   _ _____  _    _  _____ _______ _____  _____ ______  _____         ",
+        "               |  __ \\      /\\     |  __ \\    |_   _| \\ | |  __ \\| |  | |/ ____|__   __|  __ \\|_   _|  ____|/ ____|        ",
+        "               | |__) |    /  \\    | |  | |     | | |  \\| | |  | | |  | | (___    | |  | |__) | | | | |__  | (___          ",
+        "               |  _  /    / /\\ \\   | |  | |     | | | . ` | |  | | |  | |\\___ \\   | |  |  _  /  | | |  __|  \\___ \\         ",
+        "               | | \\ \\ _ / ____ \\ _| |__| |    _| |_| |\\  | |__| | |__| |____) |  | |  | | \\ \\ _| |_| |____ ____) |        ",
+        "               |_|  \\_(_)_/    \\_(_)_____/    |_____|_| \\_|_____/ \\____/|_____/   |_|  |_|  \\_\\_____|______|_____/         ",
+        YELLOW "                                                           Version 1.0                                                           ",
+        WHITE "       ====================================================================================================================" GREEN,
+        ""
+    };
+
+    if (firstTime) {
+        for (const string& line : lines) {
+            cout << line << endl;
+            this_thread::sleep_for(chrono::milliseconds(250));
+        }
+        firstTime = false;
+    } else {
+        for (const string& line : lines) {
+            cout << line << endl;
+        }
+    }
+
+}; 
+
+void pageLogo() {
+
+    cout << "              =+$HM####@H%;,              " << endl;
+    cout << "           /H###############M$,           " << endl;
+    cout << "           ,@################+            " << endl;
+    cout << "            .H##############+             " << endl;
+    cout << "              X############/              " << endl;
+    cout << "               $##########/               " << endl;
+    cout << "                %########/                " << endl;
+    cout << "                 /X/;;+X/                 " << endl;
+    cout << "                                          " << endl;
+    cout << "                  -XHHX-                  " << endl;
+    cout << "                 ,######,                 " << endl;
+    cout << " #############X  .M####M.  X############# " << endl;
+    cout << " ##############-   -//-   -############## " << endl;
+    cout << " X##############%,      ,+##############X " << endl;
+    cout << " -##############X        X##############- " << endl;
+    cout << "  %############%          %############%  " << endl;
+    cout << "   %##########;            ;##########%   " << endl;
+    cout << "    ;#######M=              =M#######;    " << endl;
+    cout << "     .+M###@,                ,@###M+.     " << endl;
+    cout << "        :XH.                  .HX:        " << endl;
+    cout << endl;
+
+};
+
+/* void signIn() {
+    
+    while(true) {
+
+        //clearScreen();
+        system("cls");
+
+        pageTitle();
+
+        string password = "ProjectSolitude_59287";
+        string attempt;
+
+        typeLine("Enter Password to sign in: ", 50);
+        //cout << "Enter Password to sign in: "; 
+        cout << WHITE;
+        getline(cin, attempt);
+        cout << GREEN;
+
+        if(attempt == password) {
+
+            cout << PINK;
+            typeLine("Access Granted!", 25);
+            //cout << "Access Granted!";
+            cout << GREEN;
+            cin.get();
+
+            //
+            // Show logo with animation
+            system("cls");
+            pageLogo();
+
+            // After logo, continue to main menu
+            cout << "\nLoading main menu..." << endl;
+            cin.get();
+            //
+
+            break;
+
+        } else {
+
+            cout << RED;
+            typeLine("Access Denied!", 25);
+            //cout << "Access Denied!";
+            cout << GREEN;
+            cin.get();
+
+        };
+    }
+
+}; */
+
+void signIn(bool animate = true) {  // animate defaults true
+    bool firstRun = true;  // track first attempt
+    
+    while (true) {
+        system("cls");
+        pageTitle();
+
+        string password = "ProjectSolitude_59287";
+        string attempt;
+
+        // Show prompt
+        if (firstRun && animate) {
+            typeLine("Enter Password to sign in: ", 25);
+            firstRun = false; // disable after first run
+        } else {
+            cout << "Enter Password to sign in: ";
+        }
+
+        cout << WHITE;
+        getline(cin, attempt);
+        cout << GREEN;
+
+        if (attempt == password) {
+            cout << PINK;
+            typeLine("Access Granted!", 25);
+            cout << GREEN;
+            cin.get();
+            break;
+
+        } else {
+            cout << RED;
+            typeLine("Access Denied!", 25);
+            cout << GREEN;
+            cin.get();
+        }
+    }
+};
+
+/* bool mainMenu() {
+
+    string mainMenuOption;
+    
+    while(true) {
+
+        //clearScreen();
+        system("cls");
+
+        pageTitle();
+
+        typeLine("Please choose an option:", 25); cout << endl;
+        cout << PINK;
+        typeLine("[" YELLOW "1" PINK "] Register", 25); cout << endl;
+        typeLine("[" YELLOW "2" PINK "] OOP Concepts Example", 25); cout << endl;
+        typeLine("[" YELLOW "3" PINK "] Placeholder", 25); cout << endl;
+        typeLine("[" YELLOW "4" PINK "] Sign Out", 25); cout << endl;
+        typeLine("[" YELLOW "5" PINK "] Exit", 25); cout << endl;
+        cout << GREEN;
+        cout << endl;
+        cout << WHITE;
+        getline(cin, mainMenuOption);
+        cout << GREEN;
+    
+        if (mainMenuOption == "1" || mainMenuOption == "register" || mainMenuOption == "Register" || mainMenuOption == "REGISTER") {
+            
+            //clearScreen();
+            system("cls");
+            pageTitle();
+            cout << endl;
+            cout << "You chose REGISTER!" << endl;
+            cout << endl;
+            userInit();
+            cin.get();
+
+        } else if (mainMenuOption == "2" || mainMenuOption == "oop concepts example" || mainMenuOption == "OOP Concepts Example" || mainMenuOption == "OOP CONCEPTS EXAMPLE") {
+            
+            //clearScreen();
+            system("cls");
+            pageTitle();    
+            cout << endl;
+            cout << "You chose OOP Concepts Example!" << endl;
+            cout << endl;
+            gunInit();
+            cin.get();
+
+        } else if (mainMenuOption == "3" || mainMenuOption == "placeholder" || mainMenuOption == "Placeholder" || mainMenuOption == "PLACEHOLDER") {
+            
+            //clearScreen();
+            system("cls");
+            pageTitle();
+            cout << endl;
+            cout << "You chose PLACEHOLDER!" << endl;
+            cout << endl;
+            cin.get();   
+
+        } else if (mainMenuOption == "4" || mainMenuOption == "sign out" || mainMenuOption == "Sign Out" || mainMenuOption == "SIGN OUT") {
+           
+            //clearScreen();
+            system("cls");
+            pageTitle();
+            cout << endl;
+            cout << "Signing Out!" << endl;
+            cout << endl;
+            cin.get();    
+            signIn(true);
+            return true;
+
+        } else if (mainMenuOption == "5" || mainMenuOption == "exit" || mainMenuOption == "Exit" || mainMenuOption == "EXIT") {
+            
+            return false;
+
+        } else {
+
+            //system("cls");
+            //pageTitle();
+            //cout << endl;
+            typeLine(RED "Invalid option." GREEN " Please try again.", 25);
+            cout << endl;
+            cin.get();
+        }
+    };
+}; */
+
+bool mainMenu(bool animate = true) {
+
+    string mainMenuOption;
+    bool firstRun = true;
+
+    while (true) {
+        system("cls");
+        pageTitle();
+
+        // Show menu
+        if (firstRun && animate) {
+            typeLine("Please choose an option:", 25); cout << endl;
+            cout << PINK;
+            typeLine("[" YELLOW "1" PINK "] Register", 25); cout << endl;
+            typeLine("[" YELLOW "2" PINK "] OOP Concepts Example", 25); cout << endl;
+            typeLine("[" YELLOW "3" PINK "] Placeholder", 25); cout << endl;
+            typeLine("[" YELLOW "4" PINK "] Sign Out", 25); cout << endl;
+            typeLine("[" YELLOW "5" PINK "] Exit", 25); cout << endl;
+            firstRun = false; // disable animation after first run
+        } else {
+            cout << "Please choose an option:\n";
+            cout << PINK;
+            cout << "[" YELLOW "1" PINK "] Register\n";
+            cout << "[" YELLOW "2" PINK "] OOP Concepts Example\n";
+            cout << "[" YELLOW "3" PINK "] Placeholder\n";
+            cout << "[" YELLOW "4" PINK "] Sign Out\n";
+            cout << "[" YELLOW "5" PINK "] Exit\n";
+        }
+
+        cout << GREEN << endl << WHITE;
+        getline(cin, mainMenuOption);
+        cout << GREEN;
+
+        if (mainMenuOption == "1" || mainMenuOption == "register" || mainMenuOption == "Register" || mainMenuOption == "REGISTER") {
+            system("cls");
+            pageTitle();
+            cout << endl << "You chose REGISTER!\n\n";
+            userInit();
+            cin.get();
+
+        } else if (mainMenuOption == "2" || mainMenuOption == "oop concepts example" || mainMenuOption == "OOP Concepts Example" || mainMenuOption == "OOP CONCEPTS EXAMPLE") {
+            system("cls");
+            pageTitle();
+            cout << endl << "You chose OOP Concepts Example!\n\n";
+            gunInit();
+            cin.get();
+
+        } else if (mainMenuOption == "3" || mainMenuOption == "placeholder" || mainMenuOption == "Placeholder" || mainMenuOption == "PLACEHOLDER") {
+            system("cls");
+            pageTitle();
+            cout << endl << "You chose PLACEHOLDER!\n\n";
+            cin.get();
+
+        } else if (mainMenuOption == "4" || mainMenuOption == "sign out" || mainMenuOption == "Sign Out" || mainMenuOption == "SIGN OUT") {
+            system("cls");
+            pageTitle();
+            cout << endl << "Signing Out!\n\n";
+            cin.get();
+            signIn(true);          // <-- re-animate sign-in
+            return true;           // <-- when mainMenu is called again, animation runs again
+
+        } else if (mainMenuOption == "5" || mainMenuOption == "exit" || mainMenuOption == "Exit" || mainMenuOption == "EXIT") {
+            return false;
+
+        } else {
+            typeLine(RED "Invalid option." GREEN " Please try again.", 25);
+            cout << endl;
+            cin.get();
+        }
+    }
+}
+
+int main() {
+
+    cout << GREEN;
+ 
+    bool running = true;
+    
+    while(running) {
+
+        signIn();
+        running = mainMenu();
+
+    };
+
+    return 0;
+
+};
